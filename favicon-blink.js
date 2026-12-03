@@ -29,13 +29,13 @@
 
     function blink(done) {
       show('closed');
-      setTimeout(function () { show('open'); done && done(); }, 220);
+      setTimeout(function () { show('open'); done && done(); }, 120);
     }
     function loop() {
       setTimeout(function () {
         if (document.hidden) return loop();
         blink(function () {
-          if (Math.random() < 0.25) setTimeout(blink, 420); // occasional double blink
+          if (Math.random() < 0.4) setTimeout(blink, 220); // occasional double blink
           loop();
         });
       }, 3000 + Math.random() * 2500);
