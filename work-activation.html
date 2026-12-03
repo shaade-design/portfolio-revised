@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Activation Flow — Shaadé</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#ffffff">
+
+
+<link rel="preload" href="fonts/OpenSauceSans-300.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/OpenSauceSans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="tokens.css"><style>
+
+.arw{width:44px;height:44px;border-radius:50%;border:1.5px solid #1a1a1a;background:#fff;color:#1a1a1a;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s}.arw:hover{background:#f1efea}
+.itsc::-webkit-scrollbar{height:6px}.itsc::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:3px}.itsc{scrollbar-width:thin}
+body{margin:0}
+
+@media (prefers-reduced-motion: reduce){.anim{animation:none !important}}
+.ag2 input{position:absolute;opacity:0;pointer-events:none}
+.ac{display:flex;gap:10px;height:500px}
+.ac label{position:relative;box-sizing:border-box;border-radius:18px;overflow:hidden;cursor:pointer;flex:0 0 64px;transition:flex .5s cubic-bezier(.3,.8,.3,1)}
+.ac .cn{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family: var(--font-sans);font-size:36px;line-height:1;color:#1a1a1a;transition:opacity .25s}
+.ac .cb{position:absolute;left:0;top:0;bottom:0;width:560px;box-sizing:border-box;padding:22px;display:flex;flex-direction:column;gap:8px;opacity:0;transition:opacity .25s}
+#a1:checked ~ .ac .c1,#a2:checked ~ .ac .c2,#a3:checked ~ .ac .c3,#a4:checked ~ .ac .c4{flex:1 1 0}
+#a1:checked ~ .ac .c1 .cb,#a2:checked ~ .ac .c2 .cb,#a3:checked ~ .ac .c3 .cb,#a4:checked ~ .ac .c4 .cb{opacity:1;transition-delay:.2s}
+#a1:checked ~ .ac .c1 .cn,#a2:checked ~ .ac .c2 .cn,#a3:checked ~ .ac .c3 .cn,#a4:checked ~ .ac .c4 .cn{opacity:0}
+#a1:focus-visible ~ .ac .c1,#a2:focus-visible ~ .ac .c2,#a3:focus-visible ~ .ac .c3,#a4:focus-visible ~ .ac .c4{outline:2px solid #2F5BEA;outline-offset:2px}
+.agw{display:grid;grid-template-columns:160px minmax(0,1fr);column-gap:48px;timeline-scope:--s1,--s2,--s3,--s4,--s5,--s6,--s7,--s8,--s9}
+.sn a{display:block;font-size:14px;line-height:1.35;color:#8a8a8a;text-decoration:none;padding:7px 0 7px 14px;border-left:2px solid #e4e1dc;transition:color .2s}
+.sn a:hover{color:#1a1a1a}
+@keyframes snact{from,to{color:#1a1a1a;border-left-color:#2F5BEA}}
+.sn a:nth-of-type(1){animation-name:snact;animation-timing-function:linear;animation-timeline:--s1;animation-range:cover 65vh cover calc(100% - 35vh)}
+.sn a:nth-of-type(2){animation-name:snact;animation-timing-function:linear;animation-timeline:--s2;animation-range:cover 65vh cover calc(100% - 35vh)}
+.sn a:nth-of-type(3){animation-name:snact;animation-timing-function:linear;animation-timeline:--s3;animation-range:cover 65vh cover calc(100% - 35vh)}
+.sn a:nth-of-type(4){animation-name:snact;animation-timing-function:linear;animation-timeline:--s4;animation-range:cover 65vh cover calc(100% - 35vh)}
+.sn a:nth-of-type(5){animation-name:snact;animation-timing-function:linear;animation-timeline:--s5;animation-range:cover 65vh cover calc(100% - 35vh)}
+.sn a:nth-of-type(6){animation-name:snact;animation-timing-function:linear;animation-timeline:--s6;animation-range:cover 65vh cover calc(100% - 35vh)}
+.sn a:nth-of-type(7){animation-name:snact;animation-timing-function:linear;animation-timeline:--s7;animation-range:cover 65vh cover calc(100% - 35vh)}
+.sn a:nth-of-type(8){animation-name:snact;animation-timing-function:linear;animation-timeline:--s8;animation-range:cover 65vh cover calc(100% - 35vh)}
+.sn a:nth-of-type(9){animation-name:snact;animation-timing-function:linear;animation-timeline:--s9;animation-range:cover 65vh cover calc(100% - 35vh)}
+@media (max-width:900px){.agw{display:block}.agw aside{display:none}.ac{flex-direction:column;height:auto}.ac label{flex:none!important}.ac .cb{position:static;width:auto;opacity:1}.ac .cn{display:none}.fw{grid-template-columns:1fr!important}.fw .fa{display:none}}
+@media (max-width:760px){.lr{flex-direction:column!important;align-items:flex-start!important;gap:16px!important}.pair{grid-template-columns:1fr!important}}
+@media (prefers-reduced-motion: reduce){.ac *,.ac label{transition:none!important}}
+
+.hw input{position:absolute;opacity:0;pointer-events:none}
+.hw .tabs{display:flex;gap:10px;flex-wrap:wrap}
+.hw .tabs label{cursor:pointer;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:500;background:#fff;color:#1a1a1a;border:1px solid rgba(0,0,0,.18);transition:background .2s,color .2s}
+.hw .tabs label:hover{background:#faf9ff}
+.hw .pane{display:none}
+#hr1:checked ~ .p1,#hr2:checked ~ .p2{display:flex;animation:hin .35s ease}
+#hr1:checked ~ .tabs label[for=hr1],#hr2:checked ~ .tabs label[for=hr2]{background:#2F5BEA;color:#fff;border-color:#2F5BEA}
+#hr1:focus-visible ~ .tabs label[for=hr1],#hr2:focus-visible ~ .tabs label[for=hr2]{outline:2px solid #1a1a1a;outline-offset:2px}
+@keyframes hin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes hgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hw .seg{transform-origin:left;animation:hgrow 1.1s cubic-bezier(.3,.8,.3,1) both}
+@media (prefers-reduced-motion: reduce){.hw .seg,.hw .pane{animation:none !important}}
+
+.vt input{position:absolute;opacity:0;pointer-events:none}
+.vt .pn{display:none}
+.vt .tb label{display:block;cursor:pointer;padding:12px 16px;font-size:16px;font-weight:500;line-height:1.35;color:#8a8a8a;border-left:2px solid rgba(0,0,0,.12);transition:color .2s,border-color .2s}
+.vt .tb label:hover{color:#1a1a1a}
+@keyframes tin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#t1:checked ~ .bd .p1{display:block;animation:tin .3s ease}
+#t1:checked ~ .tb label[for=t1]{color:#1a1a1a;border-left-color:#2F5BEA}
+#t1:focus-visible ~ .tb label[for=t1]{outline:2px solid #1a1a1a}
+#t2:checked ~ .bd .p2{display:block;animation:tin .3s ease}
+#t2:checked ~ .tb label[for=t2]{color:#1a1a1a;border-left-color:#2F5BEA}
+#t2:focus-visible ~ .tb label[for=t2]{outline:2px solid #1a1a1a}
+#t3:checked ~ .bd .p3{display:block;animation:tin .3s ease}
+#t3:checked ~ .tb label[for=t3]{color:#1a1a1a;border-left-color:#2F5BEA}
+#t3:focus-visible ~ .tb label[for=t3]{outline:2px solid #1a1a1a}
+@media (prefers-reduced-motion: reduce){.vt .pn{animation:none !important}}
+.k2 input{position:absolute;opacity:0;pointer-events:none}
+.k2 .it label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 0;font-size:17px;font-weight:500;line-height:1.35;color:#9a9a9a;transition:color .2s}
+.k2 .it label:hover{color:#5a5a5a}
+.k2 .it label .ka{opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+.k2 .dd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.k2 .dd>div{overflow:hidden}
+.k2 .dd p{margin:0;padding:0 0 12px;font-size:16px;line-height:1.65;color:#3d3d3d}
+.k2 .kv{display:none}
+@keyframes kin{from{opacity:0}to{opacity:1}}
+.k2 .dots label{display:block;width:10px;height:10px;border-radius:50%;background:#d6d3cc;cursor:pointer;transition:background .2s,height .2s}
+#q1:checked ~ .kl2 .i1 label{color:#1a1a1a}
+#q1:checked ~ .kl2 .i1 label .ka{opacity:1;transform:none}
+#q1:checked ~ .kl2 .i1 .dd{grid-template-rows:1fr}
+#q1:checked ~ .kr2 .kv1{display:block;animation:kin .3s ease}
+#q1:checked ~ .kr2 .dots label[for=q1]{background:#2F5BEA;height:26px;border-radius:5px}
+#q1:focus-visible ~ .kl2 .i1 label{outline:2px solid #1a1a1a;outline-offset:4px}
+#q2:checked ~ .kl2 .i2 label{color:#1a1a1a}
+#q2:checked ~ .kl2 .i2 label .ka{opacity:1;transform:none}
+#q2:checked ~ .kl2 .i2 .dd{grid-template-rows:1fr}
+#q2:checked ~ .kr2 .kv2{display:block;animation:kin .3s ease}
+#q2:checked ~ .kr2 .dots label[for=q2]{background:#2F5BEA;height:26px;border-radius:5px}
+#q2:focus-visible ~ .kl2 .i2 label{outline:2px solid #1a1a1a;outline-offset:4px}
+#q3:checked ~ .kl2 .i3 label{color:#1a1a1a}
+#q3:checked ~ .kl2 .i3 label .ka{opacity:1;transform:none}
+#q3:checked ~ .kl2 .i3 .dd{grid-template-rows:1fr}
+#q3:checked ~ .kr2 .kv3{display:block;animation:kin .3s ease}
+#q3:checked ~ .kr2 .dots label[for=q3]{background:#2F5BEA;height:26px;border-radius:5px}
+#q3:focus-visible ~ .kl2 .i3 label{outline:2px solid #1a1a1a;outline-offset:4px}
+#q4:checked ~ .kl2 .i4 label{color:#1a1a1a}
+#q4:checked ~ .kl2 .i4 label .ka{opacity:1;transform:none}
+#q4:checked ~ .kl2 .i4 .dd{grid-template-rows:1fr}
+#q4:checked ~ .kr2 .kv4{display:block;animation:kin .3s ease}
+#q4:checked ~ .kr2 .dots label[for=q4]{background:#2F5BEA;height:26px;border-radius:5px}
+#q4:focus-visible ~ .kl2 .i4 label{outline:2px solid #1a1a1a;outline-offset:4px}
+@media (prefers-reduced-motion: reduce){.k2 .dd,.k2 .kv{transition:none !important;animation:none !important}}
+
+</style>
+<style>
+
+
+</style><style>
+html{scroll-behavior:smooth}
+@media (max-width:860px){
+ .agw{grid-template-columns:minmax(0,1fr) !important}
+ .sn{display:none !important}
+ [style*="padding-left: 64px"]{padding-left:20px !important;padding-right:20px !important}
+ .ac{flex-direction:column !important;height:auto !important}
+ .ac label{flex:none !important;min-height:64px}
+ .ac .cb{position:static !important;width:auto !important;opacity:1 !important}
+ .ac .cn{display:none}
+ h1,h2{overflow-wrap:anywhere}
+}
+
+</style>
+<style id="motion">
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}
+html{scroll-behavior:smooth}
+a,button,label{transition:color .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .3s ease,transform .3s cubic-bezier(.22,.61,.36,1),opacity .25s ease}
+a[style*="background: #2F5BEA"]:hover,a[style*="background:#2F5BEA"]:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(47,91,234,.65)}
+a[style*="background: #2F5BEA"]:active{transform:none}
+a:focus-visible,button:focus-visible{outline:2px solid #2F5BEA;outline-offset:3px;border-radius:4px}
+[style*="line-through"]{text-decoration-thickness:1.5px !important}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.22,.61,.36,1) var(--d,0s),transform .9s cubic-bezier(.22,.61,.36,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.js img{opacity:0;transform:scale(1.015);transition:opacity .8s ease,transform 1.1s cubic-bezier(.22,.61,.36,1)}
+.js img.ld{opacity:1;transform:none}
+header{animation:hdr .8s cubic-bezier(.22,.61,.36,1) both}
+@keyframes hdr{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+body::before{content:"";position:fixed;left:0;top:0;height:2px;width:100%;background:#2F5BEA;transform-origin:0 50%;transform:scaleX(0);z-index:50;pointer-events:none}
+@supports (animation-timeline:scroll()){body::before{animation:prog linear both;animation-timeline:scroll(root)}@keyframes prog{to{transform:scaleX(1)}}}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .3s ease,background .3s ease}
+header.sc{box-shadow:0 1px 0 rgba(0,0,0,.08);background:rgba(255,255,255,.9)}
+.sn[style]{top:92px !important}
+section[style*="scroll-margin-top"]{scroll-margin-top:96px !important}
+[id]{scroll-margin-top:80px}
+.cn1{font-variant-numeric:tabular-nums}
+@media (max-width:860px){header nav[aria-label]{flex-wrap:nowrap !important;padding:6px 20px !important;gap:8px 14px !important}header nav a{padding:10px 0 !important;white-space:nowrap}header nav>div{flex-wrap:nowrap !important;gap:4px 16px !important}header nav a[style*="background"]{padding:10px 14px !important}}
+@media (max-width:860px){.agw{padding-left:20px !important;padding-right:20px !important}}
+@media (prefers-reduced-motion:reduce){.rv,.js img{opacity:1 !important;transform:none !important;transition:none !important}header{animation:none}body::before{display:none}*{scroll-behavior:auto !important}}
+</style>
+<style id="bf">body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased}a[style*="background: #2F5BEA"]:hover{background:#2449C4 !important}</style>
+<style id="m2">
+.sw{color:#c3c5cc;transition:color .45s ease}.sw.on{color:#1a1a1a}
+.js img.big{opacity:1;clip-path:inset(0 0 100% 0);transform:scale(1.07);transition:clip-path 1.25s cubic-bezier(.77,0,.18,1),transform 1.6s cubic-bezier(.22,.61,.36,1)}
+.js img.big.in{clip-path:inset(0 0 0 0);transform:none}
+@media (prefers-reduced-motion:reduce){.sw{color:#1a1a1a !important;transition:none}.js img.big{clip-path:none !important;transform:none !important;transition:none !important}}
+</style>
+<style id="fl">a.fl:hover{text-decoration-color:#2F5BEA !important;color:#2F5BEA !important}</style>
+<style id="fq">a.fq{transition:color .25s ease,opacity .25s}a.fq:hover{color:#2F5BEA !important}@media (max-width:860px){.ft{padding:44px 0 36px !important}footer>div{padding-left:20px !important;padding-right:20px !important}}</style>
+<style id="fx">
+header nav a{transition:color .25s ease,background-color .25s ease,transform .25s ease,box-shadow .25s ease}
+header nav a[style*="background"]:hover{transform:translateY(-1px);box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+header nav div>a:not([style*="background"]):hover{color:#1a1a1a !important}
+a[href^="work-"]{transition:transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s ease}
+a[href^="work-"]:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(20,20,60,.35)}
+a[href^="work-"] img{transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+a[href^="work-"]:hover img{transform:scale(1.035)}
+a[href^="work-"]:focus-visible{outline:2px solid #1a1a1a;outline-offset:4px}
+figure>div{transition:box-shadow .5s ease,transform .5s cubic-bezier(.22,.61,.36,1)}
+figure>div:hover{box-shadow:0 22px 44px -28px rgba(20,20,60,.35)}
+figure img,figure video{transition:transform 1s cubic-bezier(.22,.61,.36,1)}
+figure>div:hover img,figure>div:hover video{transform:scale(1.018)}
+.sn a{transition:color .2s,padding-left .25s ease,border-color .25s}
+.sn a:hover{padding-left:18px}
+section div[style*="border-radius: 18px"]{transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease}
+section div[style*="border-radius: 18px"]:hover{transform:translateY(-3px);box-shadow:0 18px 32px -24px rgba(20,20,60,.4)}
+main a[target="_blank"]{transition:opacity .2s}main a[target="_blank"]:hover{opacity:.7}
+@media (hover:none){a[href^="work-"]:hover,figure>div:hover,section div[style*="border-radius: 18px"]:hover{transform:none;box-shadow:none}a[href^="work-"]:hover img,figure>div:hover img{transform:none}}
+@media (prefers-reduced-motion:reduce){a[href^="work-"],a[href^="work-"] img,figure img,figure video,figure>div,section div[style*="border-radius: 18px"]{transition:none !important}a[href^="work-"]:hover,a[href^="work-"]:hover img,figure>div:hover img,figure>div:hover video,section div[style*="border-radius: 18px"]:hover{transform:none !important}}
+</style>
+<style id="render-theme">
+body,body>div:first-of-type{background:#fff !important;color:#4d4d4d !important;font-weight:400 !important}
+h1,h2,h3,h4{font-weight:300 !important;color:#0d0d0d !important;letter-spacing:-.02em !important}
+h1{font-size:clamp(28px,3.6vw,50px) !important;line-height:1.1 !important;letter-spacing:-.025em !important}
+h1 .x,h1 s{color:#a3a3a3 !important}
+.gt{background:linear-gradient(to right,#2F5BEA,#14b8c4);-webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent}
+header{background:#fff !important;border:0 !important}
+header nav a{color:#0d0d0d !important;text-transform:none !important;font-size:14px !important;font-weight:500 !important}
+header nav a[href*="linkedin"]{background:#0d0d0d !important;color:#fff !important;border-radius:937px !important;padding:10px 16px !important}
+section[style*="padding-top: 96px"]{background:#fff !important}
+#expertise{background:#eef2fe !important}
+main [style*="border-radius"]:not([style*="50%"]):not([style*="999px"]):not([style*="100px"]){border-radius:2px !important}
+.fz,.fz img,.fz::after{border-radius:2px !important}
+main a[style*="background"][style*="border-radius"],main button[style*="border-radius"],#more-btn{border-radius:2px !important}
+#more-btn{background:#fff !important;border:1px solid #e3e3e3 !important}
+main [style*="box-shadow"]{box-shadow:none !important;border:1px solid #e3e3e3 !important}
+[style*="#2F5BEA"]:not(a[href*="linkedin"]),[style*="#5B4CF0"]{color:#2F5BEA !important}
+footer{background:#0d0d0d !important;border:0 !important}
+footer,footer *{color:#fff !important}
+
+h1,h1 *,h2,h3{font-family:var(--font-sans) !important}
+html,body{overflow-x:clip !important}
+/* case-study accent harmonization -> violet */
+main [style*="#1B7F79" i],main [style*="#0E7490" i],main [style*="#5B4CF0" i],main [style*="#A83E6B" i],main [style*="#C2570C" i]{color:#2F5BEA !important}
+main [style*="background:#E6F2F0" i],main [style*="background: #E6F2F0" i],main [style*="#EAF4F2" i],main [style*="#E4F4F8" i],main [style*="#F1EFFD" i],main [style*="#FBEAF1" i],main [style*="#FDEFE4" i],main [style*="#EEF2FE" i],main [style*="#E8EEFD" i]{background-color:#eef2fe !important}
+main [style*="#CBE4E0" i],main [style*="#C9E8F0" i],main [style*="#DAD5F5" i],main [style*="#F5D0E1" i],main [style*="#F8D9C0" i],main [style*="#D3DEFA" i]{border-color:#e3e3e3 !important}
+[fill="#1B7F79" i],[fill="#0E7490" i],[fill="#5B4CF0" i],[fill="#A83E6B" i],[fill="#C2570C" i]{fill:#2F5BEA !important}
+[stroke="#1B7F79" i],[stroke="#0E7490" i],[stroke="#5B4CF0" i],[stroke="#A83E6B" i],[stroke="#C2570C" i]{stroke:#2F5BEA !important}
+main [style*="background:#1B7F79" i],main [style*="background:#0E7490" i],main [style*="background:#5B4CF0" i],main [style*="background:#A83E6B" i],main [style*="background:#C2570C" i],main [style*="background: #1B7F79" i],main [style*="background: #5B4CF0" i]{background:#2F5BEA !important}
+main [style*="border-radius: 12px"],main [style*="border-radius: 14px"],main [style*="border-radius: 18px"],main [style*="border-radius: 20px"],main [style*="border-radius: 16px"],main [style*="border-radius:16px"],main [style*="border-radius:20px"]{border-radius:2px !important}
+img:not([style*="50%"]){border-radius:2px !important}
+
+p[style*="text-transform: uppercase"][style*="#5B4CF0"]{color:#2F5BEA !important}
+html body p[style*="5B4CF0"],html body span[style*="5B4CF0"],html body a[style*="5B4CF0"]{color:#2F5BEA !important}body{--acc:#2F5BEA !important}</style><style>html body p[style*="5B4CF0"],html body span[style*="5B4CF0"],html body a[style*="5B4CF0"]{color:#2F5BEA !important}body{--acc:#2F5BEA !important}img:not([style*="50%"]){border-radius:2px}</style><style id="body-soften">main p,main li,main figcaption{font-weight:400 !important}main p:not([style*="text-transform: uppercase"]){color:#666 !important}main h1+p,main h2+p,main h3+p{color:#6b6b6b !important}</style><style id="nohover-shadow">a[href^="work-"]:hover,a[href^="work-"]:focus-visible{box-shadow:none !important;transform:none !important}#work article h3 a:hover{box-shadow:none !important}</style><style id="ui-fixes">html body .seemore span[style]{background:#0d0d0d !important;color:#fff !important}
+html body a[style*="background: #2F5BEA"]:hover,html body a[style*="background:#2F5BEA"]:hover{background:#0d0d0d !important;color:#fff !important;box-shadow:none !important;transform:none !important}
+main p:not([style*="uppercase"]){color:#6e6e6e !important}
+@media (max-width:860px){h1,h2,h3,h4{font-weight:400 !important}h1{font-size:clamp(32px,8.4vw,44px) !important}#work article h3{font-size:30px !important;line-height:1.2 !important}main h1+p,main h2+p,main h3+p,#work article p{font-size:15px !important}}</style><style>header a[hidden]{display:none !important}</style><style id="glass-nav">html body header{background:rgba(255,255,255,.72) !important;-webkit-backdrop-filter:saturate(1.6) blur(18px) !important;backdrop-filter:saturate(1.6) blur(18px) !important;border-bottom:1px solid rgba(0,0,0,.06) !important}
+html body header.sc{background:rgba(255,255,255,.82) !important;box-shadow:0 1px 0 rgba(0,0,0,.06) !important}
+html body header nav a[href*="linkedin"]{transition:background-color .25s ease,transform .25s ease,box-shadow .25s ease !important}
+html body header nav a[href*="linkedin"]:hover,html body header nav a[href*="linkedin"]:focus-visible{background:#2F5BEA !important;color:#fff !important;transform:translateY(-1px) !important;box-shadow:0 8px 18px -8px rgba(47,91,234,.55) !important}</style></head>
+<body>
+
+
+<div style="background: #ffffff; color: #1a1a1a; font-family: var(--font-sans); -webkit-font-smoothing: antialiased">
+<header><nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding-left: 64px; padding-right: 64px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding-top: 14px; padding-bottom: 14px">
+<a href="index.html" style="font-family: var(--font-sans); font-size: 20px; color: #1a1a1a; text-decoration: none; padding: 12px 0">Shaadé</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
+<a href="index.html#work" style="font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #1a1a1a; text-decoration: none; padding: 14px 0; border-bottom: 2px solid #1a1a1a">Work</a>
+<a hidden href="index.html#lab" style="font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #4a4a4a; text-decoration: none; padding: 14px 0">Lab</a>
+<a hidden href="index.html#brand" style="font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #4a4a4a; text-decoration: none; padding: 14px 0">For fun</a>
+<a href="about.html" style="font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #4a4a4a; text-decoration: none; padding: 14px 0">About</a>
+<a href="https://www.linkedin.com/in/shaade/" style="font-size: 13px; font-weight: 500; color: #ffffff; background: #1a1a1a; text-decoration: none; padding: 13px 18px; border-radius: 6px">Get in touch</a>
+</div></nav></header><main><section style="max-width: 1120px; margin: 0 auto; padding-left: 64px; padding-right: 64px; box-sizing: border-box; padding-top: 48px; display: flex; flex-direction: column; gap: 24px">
+<a href="index.html#work" style="font-size: 18px; color: #1a1a1a; text-decoration: none; padding: 10px 0; align-self: flex-start">← All work</a>
+<p style="margin: 0; font-family: var(--font-label); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #2F5BEA">Growth, CRO, Republic Wireless, 2016</p>
+<h1 style="margin: 0; font-family:var(--font-sans); font-size: clamp(40px, 5.2vw, 62px); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; color: #1a1a1a; max-width: 900px">Republic Wireless Activation Flow</h1>
+<p style="margin: 0; font-size: 21px; line-height: 1.55; color: #3d3d3d; max-width: 740px">A step-by-step activation wizard that guided members through a newly complex process — and made support smarter in the process.</p></section>
+<div style="max-width: 1280px; margin: 44px auto 0; padding: 0 32px; box-sizing: border-box"><div style="background: linear-gradient(135deg, #eef2fe 0%, #f8faff 100%); border-radius: 14px; overflow: hidden; display:flex; align-items:center; justify-content:center; max-height: 640px"><img src="images/activation-1.png" alt="" style="display:block;width:100%;height:auto;max-height:640px;object-fit:contain"></div></div>
+<section style="max-width: 1120px; margin: 0 auto; padding-left: 64px; padding-right: 64px; box-sizing: border-box; padding-top: 44px"><div style="display: flex; flex-wrap: wrap; gap: 28px 40px; padding: 28px 0; border-top: 1px solid rgba(0,0,0,0.12); border-bottom: 1px solid rgba(0,0,0,0.12)"><div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 13px; color: #6b6b6b">Role</p><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #1a1a1a">UX/UI, IA, Research</p></div><div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 13px; color: #6b6b6b">Platform</p><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #1a1a1a">iOS, Android (Republic Wireless)</p></div><div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 13px; color: #6b6b6b">Team</p><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #1a1a1a">CX, Product, Engineering</p></div><div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 13px; color: #6b6b6b">Status</p><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #1a1a1a">Shipped</p></div></div></section>
+<div class="agw" style="max-width: 1120px; margin: 0 auto; padding: 0 64px; box-sizing: border-box"><aside style="padding-top: 104px"><nav class="sn" aria-label="On this page" style="position: sticky; top: 28px"><p style="margin: 0 0 14px; font-family: var(--font-label); font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #1a1a1a">On this page</p><a href="#s1">User Research</a><a href="#s2">Mapping Activation Steps</a><a href="#s3">Wireframes</a><a href="#s4">Prototype &amp; Test</a><a href="#s5">Launch &amp; Results</a></nav></aside><div style="min-width: 0">
+<section id="s1" style="view-timeline-name: --s1; scroll-margin-top: 24px; box-sizing: border-box; padding-top: 104px; display: flex; flex-direction: column; gap: 26px">
+<div style="padding-top: 18px; border-top: 1px solid rgba(0,0,0,0.12)"><p style="margin: 0; font-family: var(--font-label); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #2F5BEA">User Research</p></div>
+<h2 style="margin: 0; font-family: var(--font-sans); font-size: clamp(30px, 3.4vw, 40px); font-weight: 500; line-height: 1.16; letter-spacing: -0.015em; color: #1a1a1a; max-width: 760px">Learning the activation process firsthand</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3d3d3d; max-width: 760px">Before starting the design process, the first thing we did was learn and test the new activation process ourselves — given the new SIM card component. We recorded how users interacted with their new phones, noting problem spots with determining SIM card size and slot insertion, as well as the way they navigated through downloading the Republic app to complete activation.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3d3d3d; max-width: 760px">This allowed us to identify anxiety points and brainstorm ways to ease the experience at each friction moment.</p>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="display:flex;flex-wrap:wrap;gap:16px"><div style="flex:1 1 280px;min-width:0;background:linear-gradient(135deg, #eef2fe 0%, #f8faff 100%);border-radius:14px;overflow:hidden;display:flex"><img loading="lazy" decoding="async" src="images/activation-2.jpg" alt="Phone unboxing user research" style="display:block;width:100%;height:auto;margin:auto"></div><div style="flex:1 1 280px;min-width:0;background:linear-gradient(135deg, #eef2fe 0%, #f8faff 100%);border-radius:14px;overflow:hidden;display:flex"><img loading="lazy" decoding="async" src="images/activation-3.jpg" alt="Activation options mapping spreadsheet" style="display:block;width:100%;height:auto;margin:auto"></div></div><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6b6b6b">Unboxing research sessions (left) and the activation options matrix mapping every device/OS/carrier combination (right)</p></figure>
+</section>
+<section id="s2" style="view-timeline-name: --s2; scroll-margin-top: 24px; box-sizing: border-box; padding-top: 104px; display: flex; flex-direction: column; gap: 26px">
+<div style="padding-top: 18px; border-top: 1px solid rgba(0,0,0,0.12)"><p style="margin: 0; font-family: var(--font-label); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #2F5BEA">Mapping Activation Steps</p></div>
+<h2 style="margin: 0; font-family: var(--font-sans); font-size: clamp(30px, 3.4vw, 40px); font-weight: 500; line-height: 1.16; letter-spacing: -0.015em; color: #1a1a1a; max-width: 760px">Charting every possible path</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3d3d3d; max-width: 760px">The new activation process introduced several variables that affected how a customer's experience would unfold: Google activation, phone model, Android OS version, online store purchase, and third-party purchases (bring your own device). We worked to document and map out all possible paths given error states and variables.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3d3d3d; max-width: 760px">This resulted in a comprehensive flow diagram that became the blueprint for the wizard's branching logic.</p>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="min-width:0;background:linear-gradient(135deg, #eef2fe 0%, #f8faff 100%);border-radius:14px;overflow:hidden;display:flex"><img loading="lazy" decoding="async" src="images/activation-4.jpg" alt="Activation flow mapping diagram" style="display:block;width:100%;height:auto;margin:auto"></div><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6b6b6b">Full activation flow mapping all device types, carriers, and purchase paths with error states</p></figure>
+</section>
+<section id="s3" style="view-timeline-name: --s3; scroll-margin-top: 24px; box-sizing: border-box; padding-top: 104px; display: flex; flex-direction: column; gap: 26px">
+<div style="padding-top: 18px; border-top: 1px solid rgba(0,0,0,0.12)"><p style="margin: 0; font-family: var(--font-label); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #2F5BEA">Wireframes</p></div>
+<h2 style="margin: 0; font-family: var(--font-sans); font-size: clamp(30px, 3.4vw, 40px); font-weight: 500; line-height: 1.16; letter-spacing: -0.015em; color: #1a1a1a; max-width: 760px">Boiling complexity down to simplicity</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3d3d3d; max-width: 760px">I documented vital activation steps for members on 1.0, 2.0, and 3.0 plans, across carrier 1 vs carrier 2, and bring-your-own-phone scenarios. The challenge was taking a genuinely complex set of branching workflows and distilling them into a single, easy-to-follow experience. Low-fidelity wireframes were used to validate the flow logic before moving into visual design.</p>
+</section>
+<section id="s4" style="view-timeline-name: --s4; scroll-margin-top: 24px; box-sizing: border-box; padding-top: 104px; display: flex; flex-direction: column; gap: 26px">
+<div style="padding-top: 18px; border-top: 1px solid rgba(0,0,0,0.12)"><p style="margin: 0; font-family: var(--font-label); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #2F5BEA">Prototype &amp; Test</p></div>
+<h2 style="margin: 0; font-family: var(--font-sans); font-size: clamp(30px, 3.4vw, 40px); font-weight: 500; line-height: 1.16; letter-spacing: -0.015em; color: #1a1a1a; max-width: 760px">Testing with real members</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3d3d3d; max-width: 760px">We invited testers to participate in studies both in person and remotely. Users were asked to go through activation — completing anywhere between 4–10 tasks using the proposed step-by-step method. Each round resulted in modifications to the visual design and content strategy based on direct user feedback.</p>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="min-width:0;background:linear-gradient(135deg, #eef2fe 0%, #f8faff 100%);border-radius:14px;overflow:hidden;display:flex"><img loading="lazy" decoding="async" src="images/activation-5.jpg" alt="Activation wizard SIM card step" style="display:block;width:100%;height:auto;margin:auto"></div><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6b6b6b">SIM card identification step — one of the highest-anxiety moments in the process, addressed with clear visual guidance</p></figure>
+</section>
+<section id="s5" style="view-timeline-name: --s5; scroll-margin-top: 24px; box-sizing: border-box; padding-top: 104px; display: flex; flex-direction: column; gap: 26px">
+<div style="padding-top: 18px; border-top: 1px solid rgba(0,0,0,0.12)"><p style="margin: 0; font-family: var(--font-label); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #2F5BEA">Launch &amp; Results</p></div>
+<h2 style="margin: 0; font-family: var(--font-sans); font-size: clamp(30px, 3.4vw, 40px); font-weight: 500; line-height: 1.16; letter-spacing: -0.015em; color: #1a1a1a; max-width: 760px">A smarter experience for members and support</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3d3d3d; max-width: 760px">Overall customer experience increased with the launch. The wizard shipped alongside a suite of other support initiatives, including a redesign of the Help page that prominently featured the new wizard as the primary entry point for activation help.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3d3d3d; max-width: 760px">Critically, the wizard also helped support team members — by intelligently tracking where in the flow a user got stuck, help tickets arrived with more context, enabling faster and more accurate issue resolution.</p>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="min-width:0;background:linear-gradient(135deg, #eef2fe 0%, #f8faff 100%);border-radius:14px;overflow:hidden;display:flex"><img loading="lazy" decoding="async" src="images/activation-6.jpg" alt="Final activation wizard" style="display:block;width:100%;height:auto;margin:auto"></div><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6b6b6b">Final activation wizard — step 1 of the "We're glad you're here" flow</p></figure>
+<div style="max-width: 760px; background: #f7f6f3; border-radius: 12px; padding: 20px 24px"><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3d3d3d">The wizard is live at republicwireless.com/activate — a clean, step-by-step experience that guided thousands of members through activation without needing to contact support.</p></div>
+</section></div></div>
+</main><section style="max-width: 1120px; margin: 0 auto; padding-left: 64px; padding-right: 64px; box-sizing: border-box; padding-top: 112px; padding-bottom: 40px">
+<a href="work-help-ticket.html" style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: center; text-decoration: none; padding: 32px; border-radius: 16px; background: linear-gradient(135deg, #eef2fe 0%, #f8faff 100%)"><div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-family: var(--font-label); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #2F5BEA">Next project</p><p style="margin: 0; font-size: 15px; color: #3d3d3d">Help Ticket Wizard</p><p style="margin: 0; font-family: var(--font-sans); font-size: 34px; line-height: 1.15; color: #1a1a1a">Republic Help Ticket Wizard →</p></div><div style="flex: 1 1 320px; height: 200px; background: #ffffff; border-radius: 10px; box-shadow: 0 20px 40px -16px rgba(30,20,80,0.3); transform: rotate(-2deg); overflow: hidden"><img src="images/help-ticket-1.png" alt="" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block"></div></a></section><footer style="background:#fafafa;border-top:1px solid rgba(0,0,0,.08)"><div style="max-width:1120px;margin:0 auto;padding:0 64px;box-sizing:border-box"><div class="ft" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 40px;padding:64px 0 52px"><div><p style="margin:0 0 14px;font-family:var(--font-sans);font-size:24px;color:#1a1a1a;letter-spacing:-0.005em">Shaadé Oliveros-Tavares</p><p style="margin:0;font-size:15px;line-height:1.6;color:#7a7a7a;max-width:340px">Open to new opportunities and conversations.</p></div><div style="display:flex;align-items:center;gap:32px"><a class="fq" href="https://www.linkedin.com/in/shaade/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#1a1a1a;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13c0-1.5 1-2 2-2s2 .8 2 2.2V16"/></svg>LinkedIn</a><a class="fq" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#1a1a1a;text-decoration:none">Back to top<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:26px 0 34px;border-top:1px solid rgba(0,0,0,.08);font-size:13px;color:#8a8a8a"><span>© 2026 Shaadé Oliveros-Tavares</span><span>Raleigh, NC</span></div></div></footer>
+</div>
+
+<script>
+(function(){
+var d=document,h=d.documentElement;
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function imgs(){[].forEach.call(d.images,function(i){function ok(){i.classList.add('ld')}if(i.complete&&i.naturalWidth)ok();else{i.addEventListener('load',ok);i.addEventListener('error',ok)}})}
+function go(){
+ h.classList.add('js');imgs();
+ var sel='main section > *:not(.agw):not(aside), main .agw section > *, main > div > *, footer > *, footer > div > *';
+ var els=[].slice.call(d.querySelectorAll(sel)).filter(function(e){return e.tagName!=='SCRIPT'&&e.tagName!=='STYLE'});
+ // stagger siblings
+ var groups=new Map();
+ els.forEach(function(e){var k=e.parentNode;var n=groups.get(k)||0;groups.set(k,n+1);e.classList.add('rv');e.style.setProperty('--d',Math.min(n,5)*0.09+'s')});
+
+ // sticky header state
+ var hd=d.querySelector('header');if(hd){var f=function(){hd.classList.toggle('sc',scrollY>8)};addEventListener('scroll',f,{passive:true});f()}
+ // count-up numbers
+ var re=/^(\s*[~+]?)(\d+(?:\.\d+)?)(\s*[A-Za-z%×x+]{0,4}\s*)$/;
+ var cs=[];[].forEach.call(d.querySelectorAll('main p, main span, main div'),function(e){if(e.children.length)return;var t=e.textContent;var m=re.exec(t);if(!m)return;if(parseFloat(getComputedStyle(e).fontSize)<30)return;cs.push({e:e,pre:m[1],n:parseFloat(m[2]),dec:(m[2].split('.')[1]||'').length,suf:m[3]})});
+ cs.forEach(function(c){c.e.classList.add('cn1');c.e.setAttribute('aria-label',c.e.textContent.trim())});
+ function run(c){var t0=null,D=1700;function fr(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/D,1),v=c.n*(1-Math.pow(2,-10*p));if(p>=1)v=c.n;c.e.textContent=c.pre+v.toFixed(c.dec)+c.suf;if(p<1)requestAnimationFrame(fr)}requestAnimationFrame(fr)}
+ if(!rm&&'IntersectionObserver' in window){cs.forEach(function(c){c.e.textContent=c.pre+(0).toFixed(c.dec)+c.suf});var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var c=cs.filter(function(k){return k.e===x.target})[0];if(c)run(c);io2.unobserve(x.target)}})},{threshold:.6});cs.forEach(function(c){io2.observe(c.e)})}
+ if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08,rootMargin:'0px 0px -5% 0px'});
+ els.forEach(function(e){io.observe(e)});
+ setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')})},2500);
+}
+if(d.readyState!=='loading')go();else d.addEventListener('DOMContentLoaded',go);
+})();
+</script>
+<script>
+(function(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f)}
+ready(function(){
+ /* scroll-scrubbed text fill */
+ var T=[].slice.call(document.querySelectorAll('.scrub'));
+ T.forEach(function(el){var t=el.textContent.trim().split(/\s+/);el.setAttribute('aria-label',el.textContent.trim());el.innerHTML=t.map(function(w){return '<span class="sw" aria-hidden="true">'+w+'</span>'}).join(' ')});
+ var groups=T.map(function(el){return {el:el,w:[].slice.call(el.querySelectorAll('.sw'))}});
+ function upd(){var vh=innerHeight;groups.forEach(function(g){var r=g.el.getBoundingClientRect();var p=(vh*0.88-r.top)/(vh*0.5+r.height*0.6);p=Math.max(0,Math.min(1,p));var n=Math.round(p*g.w.length);g.w.forEach(function(s,i){s.classList.toggle('on',i<n)})})}
+ if(groups.length){if(rm){groups.forEach(function(g){g.w.forEach(function(s){s.classList.add('on')})})}else{addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()}}
+ /* top-down image reveals */
+ if(rm||!('IntersectionObserver' in window))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){[].forEach.call(x.target.querySelectorAll('img.big'),function(i){i.classList.add('in')});io.unobserve(x.target)}})},{threshold:.15});
+ [].forEach.call(document.querySelectorAll('main img'),function(im){var r=im.getBoundingClientRect();if(r.width>220&&r.height>110){im.classList.add('big');var h=im.parentElement;if(h)io.observe(h)}});
+});})();
+</script>
+</body>
+</html>

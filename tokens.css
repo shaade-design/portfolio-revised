@@ -1,0 +1,69 @@
+/* ==========================================================
+   Shaadé design tokens — shared by every page and, later, other sites
+   Fonts are self-hosted (no third-party requests).
+   ========================================================== */
+
+/* Open Sauce Sans */
+@font-face{font-family:'Open Sauce Sans';src:url(fonts/OpenSauceSans-300.woff2) format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Open Sauce Sans';src:url(fonts/OpenSauceSans-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Open Sauce Sans';src:url(fonts/OpenSauceSans-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Open Sauce Sans';src:url(fonts/OpenSauceSans-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
+/* Unbounded (small labels only) */
+@font-face{font-family:'Unbounded';src:url(fonts/unbounded-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Unbounded';src:url(fonts/unbounded-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Unbounded';src:url(fonts/unbounded-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
+/* Metric-matched fallback: Arial resized to Open Sauce's width and line metrics,
+   so the swap from system font to web font doesn't shift the layout. */
+@font-face{font-family:'Open Sauce Fallback';src:local('Arial'),local('Liberation Sans'),local('Helvetica');size-adjust:105%;ascent-override:95%;descent-override:22.6%;line-gap-override:0%}
+
+:root{
+  /* Type families */
+  --font-sans:'Open Sauce Sans','Open Sauce Fallback',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --font-label:'Unbounded','Open Sauce Sans','Open Sauce Fallback',system-ui,sans-serif;
+
+  /* Weights */
+  --w-light:300;   /* desktop headlines, quotes */
+  --w-regular:400; /* body, mobile headlines */
+  --w-medium:500;
+  --w-semibold:600;
+
+  /* Color */
+  --ink:#0d0d0d;
+  --ink-body:#1a1a1a;
+  --ink-muted:#4a4a4a;
+  --ink-faint:#7d8290;
+  --ink-caption:#555555;   /* captions, small meta (AA on white) */
+  --surface-warm:#f7f6f3;  /* proof/impact panels */
+  --hairline:#e3e3e3;
+  --canvas:#ffffff;
+  --accent:#2F5BEA;
+  --accent-hover:#2449C4;
+  --accent-tint:#eef2fe;
+  --accent-2:#14b8c4;
+  --gradient-text:linear-gradient(to right,var(--accent),var(--accent-2));
+
+  /* Type scale (px) */
+  --fs-h1:clamp(40px,5vw,64px);
+  --fs-h2:clamp(32px,3.75vw,48px);
+  --fs-h2-case:clamp(30px,3.4vw,40px); /* case-study section headings sit one step smaller, on purpose */
+  --fs-lead:20px;
+  --fs-intro:18px;
+  --fs-body:16px;
+  --fs-small:14px;
+  --fs-xs:12px;
+  --fs-label:11px;
+
+  /* Radius */
+  --r-lg:18px;  /* cards, large frames */
+  --r-md:14px;  /* shelf tiles, lab tiles */
+  --r-sm:10px;  /* mockup windows */
+  --r-xs:6px;   /* images inside frames */
+
+  /* Spacing */
+  --section-y:144px;      /* desktop section padding-bottom */
+  --section-y-mobile:104px;
+  --section-gap:44px;
+  --tap:44px;             /* minimum touch target */
+}
