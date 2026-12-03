@@ -8,7 +8,7 @@
   cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:crosshair';
   host.appendChild(cv);
   var ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  var INK='#1a1a1a',BLUE=INK,VIEW=520; // drawing units shown across the card's width
+  var INK='#1a1a1a',BLUE=(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#2F5BEA'),VIEW=520; // drawing units shown across the card's width
   var rnd=function(a,b){return a+Math.random()*(b-a)};
   var B=DATA.b.map(function(q){return {hx:q[0],hy:q[1],x:q[0],y:q[1],vx:0,vy:0,r:q[2],s:Math.max(.8,q[3]),c:q[4],
     bp:rnd(0,6.28),bw:rnd(.6,1.4),ep:rnd(0,6.28),ew:rnd(.5,1.3),er:rnd(0,3.14),wp:rnd(0,6.28),wf:rnd(.3,.9),
