@@ -20,11 +20,13 @@
   var cols=[],map={};
   B.forEach(function(b,i){var p=find(i);if(map[p]===undefined){map[p]=cols.length;cols.push({n:0,cx:0,cy:0})}b.col=map[p];var C=cols[b.col];C.n++;C.cx+=b.hx;C.cy+=b.hy});
   cols.forEach(function(C){C.cx/=C.n;C.cy/=C.n;var s=1/Math.sqrt(C.n);C.calm=3+10*s;C.rot=.015+.25*s;
-    C.p1=rnd(0,6.28);C.p2=rnd(0,6.28);C.p3=rnd(0,6.28);C.p4=rnd(0,6.28);C.f1=rnd(.05,.12);C.f2=rnd(.05,.12);C.f3=rnd(.03,.08)});
+    C.sz=s;C.jx=0;C.jy=0;C.ux=0;C.uy=0;C.p1=rnd(0,6.28);C.p2=rnd(0,6.28);C.p3=rnd(0,6.28);C.p4=rnd(0,6.28);C.f1=rnd(.05,.12);C.f2=rnd(.05,.12);C.f3=rnd(.03,.08)});
   B.forEach(function(b){var C=cols[b.col];b.dx=b.hx-C.cx;b.dy=b.hy-C.cy});
-  var D=DATA.d.map(function(q){return {hx:q[0],hy:q[1],x:q[0],y:q[1],vx:0,vy:0,r:Math.max(.9,q[2]),c:q[3],p:rnd(0,6.28),f:rnd(.2,.6),a:rnd(2,6),q:rnd(0,6.28)}});
+  var D0=DATA.d.map(function(q){return {hx:q[0],hy:q[1],x:q[0],y:q[1],vx:0,vy:0,r:Math.max(.9,q[2]),c:q[3],p:rnd(0,6.28),f:rnd(.2,.6),a:rnd(2,6),q:rnd(0,6.28)}});
 
-  var w=1,h=1,dpr=1,z=1,ptr={x:-1e4,y:-1e4,on:false,down:false,t0:0,cx:0,cy:0},shocks=[],t=0;
+  var D=D0.map(function(d){var best=1e9,bc=0;for(var i=0;i<cols.length;i++){var C=cols[i],q=Math.hypot(C.cx-d.hx,C.cy-d.hy);if(q<best){best=q;bc=i}}
+    d.nc=bc;d.nw=.6*Math.max(0,Math.min(1,(300-best)/150));return d});
+  var w=1,h=1,dpr=1,z=1,ts=0,ptr={x:-1e4,y:-1e4,on:false,down:false,t0:0,cx:0,cy:0},shocks=[],t=0;
   function size(){var r=host.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(2,devicePixelRatio||1);
     cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);z=Math.max(SCALE,w/1250,h/820)}
   var ro=new ResizeObserver(function(){size();draw()});ro.observe(host);size();
@@ -38,14 +40,18 @@
 
   function step(dt){
     var RM=reduce.matches,sm=RM?.5:1,R=70,pb=(ptr.down?3.2:1.3)*sm,pd=(ptr.down?4:1.6)*sm;if(!RM)t+=dt;
-    cols.forEach(function(C){C.wx=C.calm*(Math.sin(t*C.f1+C.p1)+.5*Math.sin(t*C.f2*2.3+C.p2));C.wy=C.calm*(Math.sin(t*C.f2+C.p3)+.5*Math.sin(t*C.f1*1.7+C.p4));
-      var a=C.rot*.3*Math.sin(t*C.f3+C.p2);C.ca=Math.cos(a);C.sa=Math.sin(a)});
+    var V=1.11;if(!RM)ts+=dt*V;
+    // wander: each colony random-walks on its own and is pulled gently home
+    cols.forEach(function(C){if(!RM){C.ux+=rnd(-1,1)*V*1.6;C.uy+=rnd(-1,1)*V*1.6;C.ux=C.ux*.97-C.jx*.0012*V;C.uy=C.uy*.97-C.jy*.0012*V;C.jx+=C.ux*dt*20;C.jy+=C.uy*dt*20}
+      C.wx=C.jx;C.wy=C.jy;
+      var a=C.rot*.3*Math.sin(t*C.f3+C.p2)+.3*(.15+1.4*C.sz)*Math.sin(ts*C.f3*4+C.p2)*1.6;C.ca=Math.cos(a);C.sa=Math.sin(a)});
     for(var k=shocks.length-1;k>=0;k--){shocks[k].t+=dt;if(shocks[k].t>1.6)shocks.splice(k,1)}
     for(var i=0;i<B.length;i++){var b=B[i],C=cols[b.col];
-      var tx=C.cx+C.wx+b.dx*C.ca-b.dy*C.sa+b.wa*Math.sin(t*b.wf+b.wp),ty=C.cy+C.wy+b.dx*C.sa+b.dy*C.ca+b.wa*Math.cos(t*b.wf*1.3+b.wp);
+      var q=1.0875,j=3.75,tx=C.cx+C.wx+(b.dx*C.ca-b.dy*C.sa)*q+b.wa*j*Math.sin(t*b.wf+b.wp),ty=C.cy+C.wy+(b.dx*C.sa+b.dy*C.ca)*q+b.wa*j*Math.cos(t*b.wf*1.3+b.wp);
       b.vx+=(tx-b.x)*b.k;b.vy+=(ty-b.y)*b.k;push(b,R,pb/(1+b.r*.04),1);
       b.vx*=.86;b.vy*=.86;b.x+=b.vx;b.y+=b.vy}
-    for(var m=0;m<D.length;m++){var d=D[m],tx2=d.hx+d.a*Math.sin(t*d.f+d.p),ty2=d.hy+d.a*Math.cos(t*d.f*.8+d.q);
+    for(var m=0;m<D.length;m++){var d=D[m],N=cols[d.nc],rx=d.hx-N.cx,ry=d.hy-N.cy,fx=N.cx+N.wx+(rx*N.ca-ry*N.sa)*1.0875,fy=N.cy+N.wy+(rx*N.sa+ry*N.ca)*1.0875,A=d.a*6,
+        tx2=d.hx+(fx-d.hx)*d.nw+A*Math.sin(t*d.f+d.p),ty2=d.hy+(fy-d.hy)*d.nw+A*Math.cos(t*d.f*.8+d.q);
       d.vx+=(tx2-d.x)*.04;d.vy+=(ty2-d.y)*.04;push(d,R,pd,1.4);d.vx*=.88;d.vy*=.88;d.x+=d.vx;d.y+=d.vy}
     function push(o,R,f0,sk){if(ptr.on){var dx=o.x-ptr.x,dy=o.y-ptr.y,dd=Math.hypot(dx,dy);if(dd<R&&dd>.01){var f=(1-dd/R)*(1-dd/R)*f0;o.vx+=dx/dd*f;o.vy+=dy/dd*f}}
       for(var s=0;s<shocks.length;s++){var S=shocks[s],ex=o.x-S.x,ey=o.y-S.y,q=Math.hypot(ex,ey)+.01,wv=Math.abs(q-S.t*520);
