@@ -10,12 +10,12 @@
     old.forEach(function (l) { l.parentNode.removeChild(l); });
     document.head.appendChild(link);
     function set(href) { link.href = href; }
-    function blink(done) { set(closed); setTimeout(function () { set(open); done && done(); }, 140); }
+    function blink(done) { set(closed); setTimeout(function () { set(open); done && done(); }, 450); }
     function loop() {
       setTimeout(function () {
         if (document.hidden) return loop();
         blink(function () {
-          if (Math.random() < 0.25) setTimeout(blink, 180); // occasional double blink
+          if (Math.random() < 0.25) setTimeout(blink, 900); // occasional double blink
           loop();
         });
       }, 3000 + Math.random() * 2500);
