@@ -29,16 +29,24 @@
 
     function blink(done) {
       show('closed');
-      setTimeout(function () { show('open'); done && done(); }, 120);
+      setTimeout(function () { show('open'); done && done(); }, 260);
     }
+    // Obnoxious mode: a blink every 1 to 2 seconds, and most of them come in twos or threes.
     function loop() {
       setTimeout(function () {
         if (document.hidden) return loop();
         blink(function () {
-          if (Math.random() < 0.4) setTimeout(blink, 220); // occasional double blink
+          var r = Math.random();
+          if (r < 0.6) {
+            setTimeout(function () {
+              blink(function () {
+                if (r < 0.2) setTimeout(blink, 260);
+              });
+            }, 260);
+          }
           loop();
         });
-      }, 3000 + Math.random() * 2500);
+      }, 1000 + Math.random() * 1000);
     }
 
     toData(files.open, function (o) {
