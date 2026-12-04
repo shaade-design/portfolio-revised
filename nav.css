@@ -1,6 +1,6 @@
 /* Shared site nav. Every page uses the same markup (#site-header > #site-nav) and this one stylesheet.
    Selectors use ids plus !important so they win over any older per-page nav rules. */
-html body header#site-header nav#site-nav{max-width:1120px !important;margin:0 auto !important;padding:14px 64px !important;box-sizing:border-box !important;display:flex !important;flex-wrap:nowrap !important;justify-content:space-between !important;align-items:center !important;gap:8px 32px !important}
+html body header#site-header nav#site-nav{max-width:1120px !important;margin:0 auto !important;padding:24px 64px !important;box-sizing:border-box !important;display:flex !important;flex-wrap:nowrap !important;justify-content:space-between !important;align-items:center !important;gap:8px 32px !important}
 html body header#site-header nav#site-nav a{box-sizing:border-box !important;display:inline-flex !important;align-items:center !important;min-height:44px !important;text-decoration:none !important;white-space:nowrap !important;transition:color .25s ease,background-color .25s ease,transform .25s ease,box-shadow .25s ease !important}
 html body header#site-header nav#site-nav a[hidden]{display:none !important}
 html body header#site-header nav#site-nav .nav-name{font-family:var(--font-sans) !important;font-size:26px !important;font-weight:400 !important;letter-spacing:-0.01em !important;color:#0d0d0d !important;padding:0 !important;background:none !important;border:0 !important;border-radius:0 !important;text-transform:none !important}
@@ -12,7 +12,7 @@ html body header#site-header nav#site-nav .nav-cta{font-size:16px !important;fon
 html body header#site-header nav#site-nav .nav-cta:hover,html body header#site-header nav#site-nav .nav-cta:focus-visible{background:#2F5BEA !important;color:#fff !important;transform:translateY(-1px) !important;box-shadow:0 8px 18px -8px rgba(47,91,234,.55) !important}
 html body header#site-header nav#site-nav a:focus-visible{outline:2px solid #2F5BEA !important;outline-offset:3px !important}
 @media(max-width:860px){
-html body header#site-header nav#site-nav{padding:10px 20px !important;gap:8px 14px !important}
+html body header#site-header nav#site-nav{padding:16px 20px !important;gap:8px 14px !important}
 html body header#site-header nav#site-nav .nav-name{font-size:22px !important}
 html body header#site-header nav#site-nav .nav-links{gap:4px 16px !important}
 html body header#site-header nav#site-nav .nav-links a:not(.nav-cta){font-size:15px !important}
