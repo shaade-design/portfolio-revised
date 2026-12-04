@@ -227,27 +227,24 @@ html body header nav a[href*="linkedin"]:hover,html body header nav a[href*="lin
   gtag('config', 'G-SELZT1YTR5');
 </script>
 <script src="favicon-blink.js" defer></script>
-<style id="navsize">
-html body header nav[aria-label]>a:first-child{font-size:26px !important;font-weight:500 !important;letter-spacing:-0.01em;color:#0d0d0d !important}
-html body header nav[aria-label]>div>a:not([href*="linkedin"]){font-size:17px !important}
-html body header nav[aria-label] a[href*="linkedin"]{font-size:16px !important;padding:11px 20px !important}
-@media(max-width:860px){html body header nav[aria-label]>a:first-child{font-size:22px !important}html body header nav[aria-label]>div>a:not([href*="linkedin"]){font-size:15px !important}html body header nav[aria-label] a[href*="linkedin"]{font-size:14px !important;padding:10px 14px !important}}
-@media(max-width:560px){html body header nav[aria-label]>a:first-child{font-size:19px !important}html body header nav[aria-label]>div>a:not([href*="linkedin"]){font-size:13px !important}html body header nav[aria-label] a[href*="linkedin"]{font-size:12.5px !important;padding:9px 11px !important}html body header nav>div{gap:4px 10px !important}}
-</style>
+<link rel="stylesheet" href="nav.css">
 </head>
 <body>
 
 
 <div style="background: #ffffff; color: #1a1a1a; font-family: var(--font-sans); -webkit-font-smoothing: antialiased">
-<header><nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; padding-left: 64px; padding-right: 64px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding-top: 14px; padding-bottom: 14px">
-<a href="index.html" style="font-family: var(--font-sans); font-size: 20px; color: #1a1a1a; text-decoration: none; padding: 12px 0">Shaadé</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
-<a href="index.html#work" style="font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #1a1a1a; text-decoration: none; padding: 14px 0; border-bottom: 2px solid #1a1a1a">Work</a>
-<a hidden href="index.html#lab" style="font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #4a4a4a; text-decoration: none; padding: 14px 0">Lab</a>
-<a hidden href="index.html#brand" style="font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #4a4a4a; text-decoration: none; padding: 14px 0">For fun</a>
-<a href="about.html" style="font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: #4a4a4a; text-decoration: none; padding: 14px 0">About</a>
-<a href="https://www.linkedin.com/in/shaade/" style="font-size: 13px; font-weight: 500; color: #ffffff; background: #1a1a1a; text-decoration: none; padding: 13px 18px; border-radius: 6px">Get in touch</a>
-</div></nav></header><main><section style="max-width: 1120px; margin: 0 auto; padding-left: 64px; padding-right: 64px; box-sizing: border-box; padding-top: 48px; display: flex; flex-direction: column; gap: 24px">
+<header id="site-header">
+<nav id="site-nav" aria-label="Main">
+<a class="nav-name" href="index.html">Shaadé</a>
+<div class="nav-links">
+<a href="index.html#work" aria-current="page">Work</a>
+<a hidden href="index.html#lab">Lab</a>
+<a hidden href="index.html#brand">For fun</a>
+<a href="about.html">About</a>
+<a class="nav-cta" href="https://www.linkedin.com/in/shaade/">Get in touch</a>
+</div>
+</nav>
+</header><main><section style="max-width: 1120px; margin: 0 auto; padding-left: 64px; padding-right: 64px; box-sizing: border-box; padding-top: 48px; display: flex; flex-direction: column; gap: 24px">
 <a href="index.html#work" style="font-size: 18px; color: #1a1a1a; text-decoration: none; padding: 10px 0; align-self: flex-start">← All work</a>
 <p style="margin: 0; font-family: var(--font-label); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #2F5BEA">Blockchain, UX, Kaleido, 2019</p>
 <h1 style="margin: 0; font-family:var(--font-sans); font-size: clamp(40px, 5.2vw, 62px); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; color: #1a1a1a; max-width: 900px">Zero Knowledge Proof Tokens</h1>
