@@ -44,17 +44,17 @@
 
   function step(dt){
     var RM=reduce.matches,sm=RM?.5:1,R=56/z,pb=(ptr.down?4:2.4)*sm,pd=(ptr.down?5:3)*sm;if(!RM)t+=dt;
-    var V=1.5;if(!RM)ts+=dt*V;
+    var V=.55;if(!RM)ts+=dt*V;
     // wander: each colony random-walks on its own and is pulled gently home
-    cols.forEach(function(C){if(!RM){C.ux+=rnd(-1,1)*V*2.4;C.uy+=rnd(-1,1)*V*2.4;C.ux=C.ux*.97-C.jx*.0012*V;C.uy=C.uy*.97-C.jy*.0012*V;C.jx+=C.ux*dt*20;C.jy+=C.uy*dt*20}
+    cols.forEach(function(C){if(!RM){C.ux+=rnd(-1,1)*V*.9;C.uy+=rnd(-1,1)*V*.9;C.ux=C.ux*.97-C.jx*.0012*V;C.uy=C.uy*.97-C.jy*.0012*V;C.jx+=C.ux*dt*20;C.jy+=C.uy*dt*20}
       C.wx=C.jx;C.wy=C.jy;
-      var a=C.rot*.3*Math.sin(t*C.f3+C.p2)+.3*(.15+1.4*C.sz)*Math.sin(ts*C.f3*4+C.p2)*1.6;C.ca=Math.cos(a);C.sa=Math.sin(a)});
+      var a=C.rot*.3*Math.sin(t*C.f3+C.p2)+.12*(.15+1.4*C.sz)*Math.sin(ts*C.f3*4+C.p2)*1.6;C.ca=Math.cos(a);C.sa=Math.sin(a)});
     for(var k=shocks.length-1;k>=0;k--){shocks[k].t+=dt;if(shocks[k].t>1.6)shocks.splice(k,1)}
     for(var i=0;i<B.length;i++){var b=B[i],C=cols[b.col];
-      var q=1.0875,j=2.2,tx=C.cx+C.wx+(b.dx*C.ca-b.dy*C.sa)*q+b.wa*j*Math.sin(t*b.wf+b.wp),ty=C.cy+C.wy+(b.dx*C.sa+b.dy*C.ca)*q+b.wa*j*Math.cos(t*b.wf*1.3+b.wp);
+      var q=1.03,j=1.1,tx=C.cx+C.wx+(b.dx*C.ca-b.dy*C.sa)*q+b.wa*j*Math.sin(t*b.wf+b.wp),ty=C.cy+C.wy+(b.dx*C.sa+b.dy*C.ca)*q+b.wa*j*Math.cos(t*b.wf*1.3+b.wp);
       b.vx+=(tx-b.x)*b.k;b.vy+=(ty-b.y)*b.k;push(b,R,pb/(1+b.r*.04),1);
       b.vx*=.86;b.vy*=.86;b.x+=b.vx;b.y+=b.vy}
-    for(var m=0;m<D.length;m++){var d=D[m],N=cols[d.nc],rx=d.hx-N.cx,ry=d.hy-N.cy,fx=N.cx+N.wx+(rx*N.ca-ry*N.sa)*1.0875,fy=N.cy+N.wy+(rx*N.sa+ry*N.ca)*1.0875,A=d.a*6,
+    for(var m=0;m<D.length;m++){var d=D[m],N=cols[d.nc],rx=d.hx-N.cx,ry=d.hy-N.cy,fx=N.cx+N.wx+(rx*N.ca-ry*N.sa)*1.0875,fy=N.cy+N.wy+(rx*N.sa+ry*N.ca)*1.0875,A=d.a*1.5,
         tx2=d.hx+(fx-d.hx)*d.nw+A*Math.sin(t*d.f+d.p),ty2=d.hy+(fy-d.hy)*d.nw+A*Math.cos(t*d.f*.8+d.q);
       d.vx+=(tx2-d.x)*.04;d.vy+=(ty2-d.y)*.04;push(d,R,pd,1.4);d.vx*=.88;d.vy*=.88;d.x+=d.vx;d.y+=d.vy}
     function push(o,R,f0,sk){if(ptr.on){var dx=o.x-ptr.x,dy=o.y-ptr.y,dd=Math.hypot(dx,dy);if(dd<R&&dd>.01){var f=(1-dd/R)*(1-dd/R)*f0;o.vx+=dx/dd*f;o.vy+=dy/dd*f}}
