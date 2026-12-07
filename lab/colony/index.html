@@ -187,8 +187,7 @@ body.closed .side{opacity:0;pointer-events:none;overflow:hidden;padding:0;border
 @keyframes pop{from{opacity:0;transform:translateY(4px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){.skpop{animation:none}}
 :root{--th:min(880px,calc(100svh - 120px))}
-header#site-header{border-bottom:1px solid var(--line);background:#fff}
-html body header#site-header nav#site-nav{max-width:none !important}
+header#site-header{background:#fff}
 .side h1{font-family:var(--font-sans,"Open Sauce Sans"),system-ui,sans-serif}
 
 /* case-study framing: intro, the playground as the hero block, then how it was made */
@@ -284,7 +283,7 @@ body,.side,button,input{font-family:var(--font-sans)}
 <a class="nav-name" href="../../index.html">Shaadé</a>
 <div class="nav-links">
 <a href="../../index.html#work">Work</a>
-<a href="../">Lab</a>
+<a href="../" aria-current="page">Lab</a>
 <a href="../../about.html">About</a>
 <a class="nav-cta" href="https://www.linkedin.com/in/shaade/">Get in touch</a>
 </div>
