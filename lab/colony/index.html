@@ -541,19 +541,19 @@ body.darkstage .play .stagebox{background:#111214;border-radius:var(--r-md)}
     <div class="below">
       <p class="cap" id="cap"></p>
       <div class="accs">
-      <details class="acc" open data-sec="motion"><summary>Motion<svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5L7 9l3.5-3.5"/></svg></summary><div class="accb">
+      <details class="acc" data-sec="motion"><summary>Motion<svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5L7 9l3.5-3.5"/></svg></summary><div class="accb">
         <div class="tweak" id="tweak" role="group" aria-label="Motion for this lens"></div>
         <div class="grp"><span class="lbl">Groups</span>
           <label class="sl"><span>Spread</span><input type="range" min="0" max="100" id="indep" aria-label="Spread: how far the groups drift apart"><output id="indepv"></output></label></div>
       </div></details>
       <div id="look">
-      <details class="acc" open data-sec="appearance"><summary>Appearance<svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5L7 9l3.5-3.5"/></svg></summary><div class="accb">
+      <details class="acc" data-sec="appearance"><summary>Appearance<svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5L7 9l3.5-3.5"/></svg></summary><div class="accb">
         <span class="lbl">Colour</span>
         <div class="sw" id="pals"></div>
         <div class="chips" id="by"><button data-bg="white">Light</button><button data-bg="dark">Dark</button></div>
         <div class="seedrow"><input id="seed" type="number" hidden aria-hidden="true" tabindex="-1"><button class="chipbtn" id="rand"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h3l6 8h3M2 12h3l2-2.7M10 5.6L11 4h3M12.5 2.5L14 4l-1.5 1.5M12.5 10.5L14 12l-1.5 1.5"/></svg>Shuffle</button></div>
       </div></details>
-      <details class="acc" open data-sec="export"><summary>Export<svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5L7 9l3.5-3.5"/></svg></summary><div class="accb">
+      <details class="acc" data-sec="export"><summary>Export<svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5L7 9l3.5-3.5"/></svg></summary><div class="accb">
         <div class="chips" id="sizes"></div>
         <span class="note">Every download is signed with my name.</span>
         <button class="dl" id="dl">Download PNG</button>
@@ -899,9 +899,9 @@ function frame(now){acc+=Math.min(.1,(now-last)/1000);last=now;let n=0;
 function kick(){if(!raf&&visible&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}else kick()});
 const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(!visible&&raf){cancelAnimationFrame(raf);raf=0}else kick()});io.observe(stage);
-{let open={};try{open=JSON.parse(localStorage.getItem('colony-open')||'{}')}catch(e){}
-  for(const d of document.querySelectorAll('.acc')){if(open[d.dataset.sec]===false)d.open=false;
-    d.addEventListener('toggle',()=>{open[d.dataset.sec]=d.open;try{localStorage.setItem('colony-open',JSON.stringify(open))}catch(e){}})}}
+{let open={};try{open=JSON.parse(localStorage.getItem('colony-open-v2')||'{}')}catch(e){}
+  for(const d of document.querySelectorAll('.acc')){if(open[d.dataset.sec]===true)d.open=true;
+    d.addEventListener('toggle',()=>{open[d.dataset.sec]=d.open;try{localStorage.setItem('colony-open-v2',JSON.stringify(open))}catch(e){}})}}
 {const lk=$('sklink'),pop=$('skpop');
   const close=()=>{pop.hidden=true;lk.setAttribute('aria-expanded','false')};
   lk.onclick=e=>{e.stopPropagation();const o=pop.hidden;pop.hidden=!o;lk.setAttribute('aria-expanded',o)};
