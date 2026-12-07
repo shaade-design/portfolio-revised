@@ -274,6 +274,15 @@ body,.side,button,input{font-family:var(--font-sans)}
 .sl input,.rng input{accent-color:var(--accent)}
 .dl{border-radius:999px;background:var(--ink);font-weight:var(--w-medium)}
 .dl:hover{background:#000}
+/* inside the site wrapper: same 1120px column and 64px gutters as every other page */
+.play{max-width:1120px;margin:0 auto;padding:0 64px 96px;box-sizing:border-box}
+.play .wrap{grid-template-columns:300px minmax(0,1fr);gap:40px}
+body.closed .play .wrap{grid-template-columns:0px minmax(0,1fr);gap:0}
+.play .side{border-right:0;padding:32px 0 0}
+.play .stagebox{background:transparent;padding:0;margin-top:24px;height:calc(100svh - 48px);top:24px}
+body.darkstage .play .stagebox{background:#111214;border-radius:var(--r-md)}
+.pt{left:0;top:0}
+@media(max-width:900px){.play{padding:0 20px 64px}.play .wrap,body.closed .play .wrap{grid-template-columns:minmax(0,1fr);gap:0}.play .side{padding:20px 0 0}.play .stagebox{margin-top:0;height:64svh;top:0}}
 </style>
 </head>
 <body>
