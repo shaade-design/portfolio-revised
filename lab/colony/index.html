@@ -253,6 +253,28 @@ body.darkstage .play .stagebox{background:#111214}
 .play .stagebox{padding:0;display:block;position:relative;height:var(--th)}
 .play .stage,.play .stage.dark{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-width:none}
 @media(max-width:900px){.play .stagebox{height:68svh}}
+/* the page scrolls as one: controls run their natural length, the drawing stays in view beside them, then the footer */
+.play .wrap{height:auto;align-items:start;overflow:visible}
+.play .side{height:auto;overflow:visible;position:static;padding-bottom:56px}
+.play .stagebox{position:sticky;top:0;height:100svh;align-self:start}
+body.closed .play .side{height:0}
+@media(max-width:900px){.play .stagebox{position:relative;height:68svh}}
+/* site tokens: selection uses the accent tint (like the site's tags), never solid black */
+:root{--line:var(--hairline);--muted:var(--ink-caption)}
+body,.side,button,input{font-family:var(--font-sans)}
+.lenses button{border-radius:var(--r-sm);border-color:var(--hairline)}
+.lenses button[aria-selected=true]{background:var(--accent-tint);border-color:var(--accent);color:var(--accent);box-shadow:none}
+.lenses button[aria-selected=true] .lt small{color:var(--accent);opacity:.75}
+.lenses button[aria-selected=true] .ico{stroke:var(--accent)}
+.lenses button[aria-selected=true] .i-brush circle,.lenses button[aria-selected=true] .i-feed .crumb,.lenses button[aria-selected=true] .i-mag .core{fill:var(--accent)}
+.lenses button[aria-selected=true] .i-goo .fillp{fill:rgba(47,91,234,.15)}
+.chips button{background:transparent;box-shadow:inset 0 0 0 1px var(--hairline);color:var(--ink-muted)}
+.chips button[aria-pressed=true]{background:var(--accent-tint);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sw button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+.chipbtn{background:transparent;box-shadow:inset 0 0 0 1px var(--hairline)}
+.sl input,.rng input{accent-color:var(--accent)}
+.dl{border-radius:999px;background:var(--ink);font-weight:var(--w-medium)}
+.dl:hover{background:#000}
 </style>
 </head>
 <body>
@@ -664,5 +686,6 @@ fetch('bubbles.json').then(r=>r.json()).then(data=>{scene=makeScene(data);size()
 }
 </script>
 
+<footer style="background:#fafafa;border-top:1px solid rgba(0,0,0,.08)"><div style="max-width:1120px;margin:0 auto;padding:0 64px;box-sizing:border-box"><div class="ft" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 40px;padding:64px 0 52px"><div><p style="margin:0 0 14px;font-family:var(--font-sans);font-size:24px;color:#1a1a1a;letter-spacing:-0.005em">Shaadé Oliveros-Tavares</p><p style="margin:0;font-size:15px;line-height:1.6;color:#7a7a7a;max-width:340px">Open to new opportunities and conversations.</p></div><div style="display:flex;align-items:center;gap:32px"><a class="fq" href="https://www.linkedin.com/in/shaade/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#1a1a1a;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13c0-1.5 1-2 2-2s2 .8 2 2.2V16"/></svg>LinkedIn</a><a class="fq" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" style="display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#1a1a1a;text-decoration:none">Back to top<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:26px 0 34px;border-top:1px solid rgba(0,0,0,.08);font-size:13px;color:#8a8a8a"><span>© 2026 Shaadé Oliveros-Tavares</span><span>Raleigh, NC</span></div></div></footer>
 </body>
 </html>
