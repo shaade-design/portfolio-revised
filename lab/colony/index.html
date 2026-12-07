@@ -245,6 +245,14 @@ body.closed .play .wrap{grid-template-columns:0px minmax(0,1fr)}
   .lenses{grid-template-columns:repeat(2,minmax(0,1fr))}.lenses button{height:auto;min-height:56px;padding:10px 12px}
   .lenses .lt{flex-direction:column;align-items:flex-start;gap:0}.lenses .lt small{text-align:left}
 }
+/* no artboard: the drawing sits straight on the page, no card, edge or shadow */
+.play .stagebox{background:#fff;transition:background-color 200ms var(--ease)}
+.play .stage,.play .stage.dark{border:0;border-radius:0;box-shadow:none}
+body.darkstage .play .stagebox{background:#111214}
+/* blown up: the drawing fills the whole area beside the panel, on plain white */
+.play .stagebox{padding:0;display:block;position:relative;height:var(--th)}
+.play .stage,.play .stage.dark{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-width:none}
+@media(max-width:900px){.play .stagebox{height:68svh}}
 </style>
 </head>
 <body>
@@ -489,7 +497,7 @@ function makeScene(data){
       const p=mk(x2,y2,r,rs[1],c,false);p.col=stroke;p.dx=x2-C.cx;p.dy=y2-C.cy;p.grow=clock;P.push(p);addGrid(p);C.n++}
     tuneCol(C)}
   return {
-    resize(){z=W/DW},
+    resize(){z=Math.max(W/DW,H/DH)},  // cover: the drawing fills the whole stage
     blendFrom(){for(const C of cols)C.from=C.o.slice();blend=0},
     replay(){if(!TL)buildOrder();TL.t=0},
     regrow(){for(const p of P)if(p.gone){p.gone=false;p.grow=clock}},
@@ -585,7 +593,7 @@ const SIZES=[['full','Full drawing',2010,3070],['square','Square',2048,2048],['p
 function renderLook(){
   $('pals').innerHTML=PALS.map(([k,l,c])=>`<button data-p="${k}" aria-label="${l}" title="${l}" aria-pressed="${LOOK.pal===k}">${c.map(x=>`<span style="background:${typeof x==='string'?x:`linear-gradient(90deg,${x[0]},${x[1]})`}"></span>`).join('')}</button>`).join('');
   for(const b of $('by').children)b.setAttribute('aria-pressed',b.dataset.by?LOOK.by===b.dataset.by:LOOK.bg===b.dataset.bg);
-  $('seed').value=LOOK.seed;$('indep').value=LOOK.indep;$('indepv').textContent=LOOK.indep;stage.classList.toggle('dark',LOOK.bg==='dark');
+  $('seed').value=LOOK.seed;$('indep').value=LOOK.indep;$('indepv').textContent=LOOK.indep;stage.classList.toggle('dark',LOOK.bg==='dark');document.body.classList.toggle('darkstage',LOOK.bg==='dark');
   $('sizes').innerHTML=SIZES.map(([k,l,w,h])=>`<button data-z="${k}" aria-pressed="${LOOK.size===k}" title="${w} × ${h}">${l}</button>`).join('');kick()}
 $('look').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.p){LOOK.pal=b.dataset.p;LOOK.by='drawing'}else if(b.dataset.by)LOOK.by=b.dataset.by;else if(b.dataset.bg)LOOK.bg=b.dataset.bg;else if(b.dataset.z)LOOK.size=b.dataset.z;

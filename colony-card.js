@@ -9,9 +9,12 @@
   host.appendChild(cv);
   var ctx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
   var hint=document.createElement('span');hint.setAttribute('aria-hidden','true');
-  hint.textContent=matchMedia('(hover:hover)').matches?'Hover to stir':'Tap to stir';
+  var playHref=host.getAttribute('data-play');
+  hint.textContent=playHref?'Play':(matchMedia('(hover:hover)').matches?'Hover to stir':'Tap to stir');
   hint.style.cssText='position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;height:32px;padding:0 14px;background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:999px;box-shadow:0 2px 8px -2px rgba(0,0,0,.15);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#1a1a1a;pointer-events:none;transition:opacity 200ms cubic-bezier(.23,1,.32,1)';
-  host.appendChild(hint);var hinted=false;function used(){if(!hinted){hinted=true;hint.style.opacity='0'}}
+  if(playHref){var link=document.createElement('a');link.href=playHref;link.textContent='Play';link.setAttribute('aria-label','Play with Bringing doodles to life');
+    link.style.cssText=hint.style.cssText+';pointer-events:auto;z-index:2;text-decoration:none;color:#fff;background:#1a1a1a;border-color:#1a1a1a;cursor:pointer;font-size:13px;letter-spacing:0;text-transform:none;font-weight:500';hint=link}
+  host.appendChild(hint);var hinted=false;function used(){if(!hinted&&!playHref){hinted=true;hint.style.opacity='0'}}
   var SCALE=.34,TEAL='#14b8c4',INK='#1a1a1a',BLUE=(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#2F5BEA'); // SCALE: fixed px per drawing unit, the size of the original card
   var rnd=function(a,b){return a+Math.random()*(b-a)};
   var B=DATA.b.map(function(q){return {hx:q[0],hy:q[1],x:q[0],y:q[1],vx:0,vy:0,r:q[2],s:Math.max(.8,q[3]),c:q[4],
