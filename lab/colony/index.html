@@ -497,7 +497,7 @@ function makeScene(data){
       const p=mk(x2,y2,r,rs[1],c,false);p.col=stroke;p.dx=x2-C.cx;p.dy=y2-C.cy;p.grow=clock;P.push(p);addGrid(p);C.n++}
     tuneCol(C)}
   return {
-    resize(){z=Math.max(W/DW,H/DH)},  // cover: the drawing fills the whole stage
+    resize(){z=Math.min(Math.max(W/DW,H/DH),Math.min(W/DW,H/DH)*1.3)},  // a middle ground: a little bigger than the whole drawing, never cropped hard
     blendFrom(){for(const C of cols)C.from=C.o.slice();blend=0},
     replay(){if(!TL)buildOrder();TL.t=0},
     regrow(){for(const p of P)if(p.gone){p.gone=false;p.grow=clock}},
