@@ -3,7 +3,9 @@
 (function () {
   try {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var files = { open: 'favicon-blink-open.png', closed: 'favicon-blink-closed.png' };
+    // Resolve the icons next to this script, so pages in subfolders (lab/, lab/colony/) find them too.
+    var base = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^\/]*$/, '') : '';
+    var files = { open: base + 'favicon-blink-open.png', closed: base + 'favicon-blink-closed.png' };
     var data = {}, link = null;
 
     // Turn each PNG into a data URL so the tab never has to fetch a file mid-blink.
